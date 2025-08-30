@@ -14,7 +14,7 @@ class RegistrationPage:
         browser.element('#lastName').type(value)
         return self
 
-    def fill_user_email(self, value):
+    def fill_email(self, value):
         browser.element('#userEmail').type(value)
         return self
 
@@ -22,7 +22,7 @@ class RegistrationPage:
         browser.all('[name=gender]').element_by(have.value('Male')).element('..').click()
         return self
 
-    def fill_user_number(self, value):
+    def fill_number(self, value):
         browser.element('#userNumber').type(value)
         return self
 
@@ -36,7 +36,7 @@ class RegistrationPage:
     def set_subject(self, value):
         browser.element('#subjectsInput').type(value).press_enter()
 
-    def set_hobbie(self, value):
+    def set_hobbies(self, value):
         browser.all('.custom-checkbox').element_by(have.exact_text('Music')).click()
         return self
 
@@ -49,7 +49,7 @@ class RegistrationPage:
         browser.element('#currentAddress').type(value)
         return self
 
-    def choose_state_and_city(self, state, city):
+    def choose_location(self, state, city):
         browser.element('#state input').type(state).press_enter()
         browser.element('#city input').type(city).press_enter()
         return self
@@ -65,10 +65,10 @@ class RegistrationPage:
                                     number,
                                     dob,
                                     subject,
-                                    hobbie,
+                                    hobbies,
                                     file_name,
                                     address,
-                                    state_and_city):
+                                    location):
         (browser.all('.table-responsive td:nth-child(2)')
         .should(have.exact_texts(
             full_name,
@@ -77,10 +77,10 @@ class RegistrationPage:
             number,
             dob,
             subject,
-            hobbie,
+            hobbies,
             file_name,
             address,
-            state_and_city
+            location
         )))
         return self
 
